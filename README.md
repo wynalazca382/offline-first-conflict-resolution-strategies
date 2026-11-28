@@ -32,6 +32,7 @@ Implementacja strategii w aplikacji: [src-tauri/src/sync.rs](src-tauri/src/sync.
 │   ├── main.py                 # serwer FastAPI
 │   ├── run_all_experiments.py  # wszystkie scenariusze S1–S5 dla 4 strategii
 │   ├── plot_results.py         # wykresy + summary.csv z wyników
+│   ├── plot_sdl.py             # SDL [%] wg scenariusza (rys. 6.1) + sdl.csv
 │   ├── stats.py                # statystyki opisowe, Shapiro-Wilk, Mann-Whitney, modele skalowania
 │   ├── test_strategies.py      # testy jednostkowe funkcji scalania i harnessu
 │   ├── test_conflict.py        # ręczny test konfliktu dwóch urządzeń
@@ -96,9 +97,10 @@ python -m uvicorn main:app --port 8000
 
 ```bash
 cd server
-python run_all_experiments.py      # ok. 10 min, z czego najdłużej trwa S5 (symulowane opóźnienia)
+python run_all_experiments.py      # ok. 27 min, z czego najdłużej trwają S3 (ok. 15 min) i S5 (ok. 11 min)
 python plot_results.py             # wykresy + tabela → results/plots/
 python stats.py                    # statystyki i testy → results/stats/
+python plot_sdl.py                 # SDL [%] (rys. 6.1) + sdl.csv → results/plots/
 ```
 
 Nadpisywane są pliki `results/S*/s*_results.jsonl`. Żeby zachować poprzedni przebieg, użyj `--out` z innym katalogiem i wtedy `plot_results.py --results <ten katalog>`. Szybki test bez czekania: `python run_all_experiments.py --repeats 3 --out ../results_test`.
